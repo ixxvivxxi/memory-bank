@@ -44,7 +44,7 @@ every component test passed, the API answered, and the screen could not be opene
 
 ## Step 2: Verify Prerequisites
 
-Read the task file. Confirm BUILD is complete. If not, direct the user to `mb-build` first.
+Read the task and runner record. This implementation retrospective applies to routes with BUILD: confirm BUILD is complete. A review-only route has no BUILD or REFLECT; do not request either or invent implementation. Archive a finished review using its verdict and evidence via `mb-archive` instead.
 
 ## Step 3: Read Implementation Record
 

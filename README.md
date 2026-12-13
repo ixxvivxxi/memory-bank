@@ -77,7 +77,7 @@ To process an explicit backlog list unattended:
 
 Autopilot follows the supplied order, reports tasks it cannot safely do, and never pushes. The standalone batch archives completed items and may commit locally according to project policy. It does not create a recurring schedule.
 
-`mb-go` does not replace an active run. `mb-status` is read-only. `mb-gate` records an explicit decision and continues in the same turn. `mb-resume` picks up the run from disk without answering a gate on your behalf. `mb-archive` remains a separate command.
+`mb-go` does not replace an active run. `mb-status` is read-only. `mb-gate` records an explicit decision and continues in the same turn. `mb-resume` picks up the run from disk without answering a gate on your behalf. A successful verified `quick` run is automatically archived and committed locally when no decision is unresolved and project policy allows it. It never pushes automatically. For other routes, `mb-archive` remains a separate command.
 
 ## Check for updates
 

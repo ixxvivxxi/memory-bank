@@ -11,15 +11,15 @@ You are entering ARCHIVE mode. Create archive documentation, commit the task's w
 
 ## Step 1: Verify Prerequisites
 
-Read the task file. Confirm BUILD is complete and the reflection document exists. If reflection is missing, direct the user to `mb-reflect` first.
+Read the task record and the matching runner record without modifying `.run/`. For a `review`-only run, require a finished run and its recorded verdict and supporting evidence; a verdict with findings is a valid review outcome, not proof that the findings were fixed. Do not require BUILD or a reflection: neither belongs to that route. Record unresolved findings and limitations in the archive and link the existing verdict. For implementation routes, confirm BUILD is complete and a reflection exists; if reflection is missing, direct the user to `mb-reflect` first. Never infer completion from an absent or ambiguous run record.
 
 ## Step 2: Read All Task Documentation
 
-The task file, the reflection document, the project's progress/status document if the adapter lists one, the task's creative documents, and `memory-bank/backlog.md` (to append to, not overwrite).
+The task file, the reflection document where the route has one, or the review verdict and evidence for a review-only run; the project's progress/status document if the adapter lists one; the task's creative documents if any; and `memory-bank/backlog.md` (to append to, not overwrite).
 
 ## Step 3: Harvest Tech Debt and Feature Ideas
 
-From the reflection's `Work left outside this change` section, extract explicit deferred work and product ideas. Also accept `Technical Improvements / Follow-ups`, `Feature Ideas`, and `Next Steps` in older reflections.
+For implementation routes, extract explicit deferred work and product ideas from the reflection's `Work left outside this change` section; also accept `Technical Improvements / Follow-ups`, `Feature Ideas`, and `Next Steps` in older reflections. For a review-only route, use the actual verdict and evidence instead, distinguish findings from confirmed incidents, and link existing follow-ups instead of duplicating them. Do not invent fixes or claim a reviewed defect was resolved.
 
 Categorize:
 - **Tech Debt** — code that works but violates current conventions, shortcuts taken under time pressure, known structural issues

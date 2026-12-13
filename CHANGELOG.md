@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.0] — 2026-12-14
+
+- Automatically archive and locally commit successful, verified `quick` runs; summarize work and newly recorded backlog items. Never push automatically; project policy and unresolved decisions still take precedence.
+- Allow finished review-only runs to be archived using their recorded verdict and evidence without inventing BUILD or REFLECT stages.
+
 ## [0.1.1] — 2026-12-14
 
 - Use HTTPS for public release checks and allow existing installations to switch from SSH for the same repository without losing run history.
