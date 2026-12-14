@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.3.0] — 2026-12-14
+
+- Automatically archive completed `review` runs from their verdict and evidence, including unresolved findings, and make a local commit when project policy permits. Never push automatically.
+- Clearly report completed stages, the current stage, and the next action; continue automatically when possible instead of asking for a redundant command. Respect the active run before suggesting another task, and explain external blockers and safe continuation.
+
 ## [0.2.0] — 2026-12-14
 
 - Automatically archive and locally commit successful, verified `quick` runs; summarize work and newly recorded backlog items. Never push automatically; project policy and unresolved decisions still take precedence.
