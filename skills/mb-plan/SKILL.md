@@ -9,6 +9,8 @@ You are entering PLAN mode. Create a detailed implementation plan based on the a
 
 **Read `memory-bank/workflow.md` first** — the project adapter. It supplies the memory filenames, code layout, real check commands and the sub-procedures this project requires. Paths and commands below are examples; substitute the adapter's values. The runtime contract lives in [mb-van](../mb-van/SKILL.md) § Runtime contract and applies here unchanged.
 
+**Language of plans for approval.** Write the full plan the user is asked to approve in the language of their request, unless they explicitly choose another. This applies to the actual draft in a file, not just its chat summary or approval question, and to revisions after rejection. If the project requires internal records in another language, keep the internal copy in that language and provide a separate, equivalent approval draft in the user's language. Link the approval draft at the gate. Preserve IDs, paths, commands, and exact quotations.
+
 ## Step 1: Read Context
 
 Read the task file and current-context file named by the adapter, plus any reference document whose subject the task touches.

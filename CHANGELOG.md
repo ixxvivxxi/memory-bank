@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.1] — 2026-12-14
+
+- Show explicit, gate-specific reply commands and their effects whenever a run stops at a gate; never request secrets in a comment.
+- Require the full configured test suite before reflection and manual or automatic archiving, not just checks scoped to recent changes.
+- Present the complete plan for approval in the user's language, even when internal project documentation uses another language.
+
 ## [0.3.0] — 2026-12-14
 
 - Automatically archive completed `review` runs from their verdict and evidence, including unresolved findings, and make a local commit when project policy permits. Never push automatically.

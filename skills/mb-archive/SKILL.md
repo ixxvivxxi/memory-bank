@@ -13,6 +13,8 @@ You are entering ARCHIVE mode. Create archive documentation, commit the task's w
 
 Read the task record and the matching runner record without modifying `.run/`. For a `review`-only run, require a finished run and its recorded verdict and supporting evidence; a verdict with findings is a valid review outcome, not proof that the findings were fixed. Do not require BUILD or a reflection: neither belongs to that route. Record unresolved findings and limitations in the archive and link the existing verdict. For implementation routes, confirm BUILD is complete and a reflection exists; if reflection is missing, direct the user to `mb-reflect` first. Never infer completion from an absent or ambiguous run record.
 
+Before changing archive, backlog, or completion records, apply the [full-suite gate](../mb-reflect/SKILL.md#step-1-verify-test-evidence), even for a review-only archive. If it is not satisfied, leave archive and commit pending and report why.
+
 ## Step 2: Read All Task Documentation
 
 The task file, the reflection document where the route has one, or the review verdict and evidence for a review-only run; the project's progress/status document if the adapter lists one; the task's creative documents if any; and `memory-bank/backlog.md` (to append to, not overwrite).

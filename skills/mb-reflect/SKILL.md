@@ -11,13 +11,11 @@ You are entering REFLECT mode. Review the completed implementation and document 
 
 ## Step 1: Verify Test Evidence
 
-Use the evidence/revalidation rules in the adapter. First inspect the linked BUILD results, required gate outcomes and available logs; **do not automatically rerun the full suite merely to write a reflection.**
+**Full-suite gate for REFLECT and ARCHIVE.** Before producing a reflection or closing an archive (manual or automatic, including `quick` and `review`), run the project's entire configured test suite in the safe environment defined by the adapter’s **§ Checks**. Include all configured test groups, not just those selected for the last change. Run the separate commands if there is no aggregate command. A review-only archive applies this gate without creating BUILD or REFLECT stages.
 
-Reuse a successful required gate only when the tested relevant source/config/dependencies/fixtures and environment are proven unchanged (fingerprint or explicit reliable session lineage), **including uncommitted code**. Label reused evidence with its original date; never call it a fresh run. If proof or logs are missing, relevant inputs changed, or the user explicitly requests a rerun, execute the applicable current check command from the adapter's **§ Checks**.
+One fresh full run may cover both phases if it was run for this task's final verification and the tested source (including uncommitted edits), configuration, dependencies, fixtures and environment are demonstrably unchanged. Otherwise rerun the full suite. Record commands, exit codes, environment and evidence. Scoped checks, partial runs and old results do not satisfy the gate.
 
-A new or unresolved required-gate failure blocks REFLECT completion. Record established baseline diagnostics and explicit exclusions separately; do not mask them as pass. Only continue once verification evidence satisfies the BUILD gates.
-
-> If the project's adapter deliberately requires a fresh full run before reflection, that stricter rule wins — it is a project policy, not a contradiction to resolve here.
+If a suite fails, is unavailable, has no documented safe invocation, or would require unauthorized access or live data changes, stop before reflecting or closing the archive. Report the exact failure or missing prerequisite; do not silently skip suites or claim success. Never run destructive checks against shared or production systems. Retain the BUILD evidence and any stricter project checks.
 
 ## Step 1a: Verify the user-facing claim, not only the tests
 
