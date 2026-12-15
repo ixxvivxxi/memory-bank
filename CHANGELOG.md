@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.0] — 2026-12-15
+
+- Automatically archive and locally commit completed Memory Bank runs of every route when required evidence is recorded and project policy allows it; never push automatically. Explicit `mb-archive` remains available where automatic archiving is not permitted.
+
 ## [0.3.1] — 2026-12-14
 
 - Show explicit, gate-specific reply commands and their effects whenever a run stops at a gate; never request secrets in a comment.
