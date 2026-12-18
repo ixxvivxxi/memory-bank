@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.0] — 2026-12-18
+
+- Support split backlog storage: optional `memory-bank/backlog/` files with `memory-bank/backlog.md` as a small index and `closed.md` as closed history; the checker and skills now handle both layouts and read only relevant open files.
+- Keep `mb-go`, `mb-gate`, and `mb-resume` autonomous across internal stages: continue to the next route stage unless a runner decision gate, real question, required permission/policy block, or completion stops the run; standalone stage invocations remain one-stage.
+- Warn about available Memory Bank updates from `mb-status`, `mb-go`, and `mb-resume` using a best-effort read-only `check-updates.py` lookup; lookup failures never block work.
+
 ## [0.4.0] — 2026-12-15
 
 - Automatically archive and locally commit completed Memory Bank runs of every route when required evidence is recorded and project policy allows it; never push automatically. Explicit `mb-archive` remains available where automatic archiving is not permitted.
