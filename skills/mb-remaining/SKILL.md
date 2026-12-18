@@ -7,16 +7,17 @@ description: "Read-only full inventory of everything still open across every tra
 
 You are answering exactly one question: **what work is not yet done, across every tracked source.** Read-only — never modify `memory-bank/` or any project queue document.
 
-**Read `memory-bank/workflow.md` first** — its **§ Queues** lists this project's outstanding-work sources beyond `backlog.md` (a client task file, a migration/phase plan, a roadmap). Read those; do not assume filenames from another project.
+**Read `memory-bank/workflow.md` first** — its **§ Queues** lists this project's outstanding-work sources and backlog files (including any split `memory-bank/backlog/*.md` files). Read those open-work sources; do not assume filenames from another project and never read closed history for this inventory.
 
 Never trim or summarize the list down for length — the user wants the complete outstanding picture, not a size-scaled excerpt (that is `mb-focus`). Never include anything already done or closed: no completed items, no history, no "done on…" notes.
 
-This is distinct from `mb-focus` (single next-pick recommendation with a trimmed backlog) and from `mb-van`'s no-argument dump (`backlog.md` only). Use this when the user wants the full remaining-work inventory.
+This is distinct from `mb-focus` (single next-pick recommendation with a trimmed backlog) and from `mb-van`'s no-argument dump (open backlog only). Use this when the user wants the full remaining-work inventory.
 
 ## Step 1: Read sources
 
-- Every document the adapter's **§ Queues** names as an outstanding-work source
-- `memory-bank/backlog.md` — `## Tech Debt`, `## Feature Ideas`, any named module queues, and any `## On Hold — *` sections (everything up to `## Closed`)
+- Every document the adapter's **§ Queues** names as an outstanding-work source, including all declared open backlog files
+- For the default single-file backlog: `memory-bank/backlog.md` — `## Tech Debt`, `## Feature Ideas`, any named module queues, and any `## On Hold — *` sections, excluding `## Closed`
+- For a split backlog: read every declared open file under `memory-bank/backlog/` (and the index if it contains open entries), but **never** read `closed.md` or any closed-history section
 - The task file's Active Task section, in case work is already mid-flight
 
 Where two sources overlap and disagree, prefer the one carrying the detailed completion record over a bare checkbox — but report the discrepancy rather than silently picking.

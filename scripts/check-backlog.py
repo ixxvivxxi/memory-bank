@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
-"""Mechanical invariants for memory-bank/backlog.md.
+"""Mechanical invariants for Memory Bank backlog files.
 
-The archive procedure already states these rules in prose, and real backlogs still
-violated them: 29 items in one project sat marked ✅ Done inside the open Tech Debt
-section with no twin under ## Closed — one of them literally saying "this top-summary
-line just never got removed". A rule the agent must remember is a rule it can skip;
-this checks the file instead.
+A project can keep its backlog in the default single file
+(memory-bank/backlog.md), or split it into memory-bank/backlog/*.md files
+with memory-bank/backlog.md as an index. The checker validates all of them.
 
     scripts/check-backlog.py ~/projects/ster-hotels
     scripts/check-backlog.py --quiet ~/projects/profmed   # exit code only, for CI
 
 Exit 0 = clean, 1 = violations found, 2 = usage/IO error.
 
-Reports only what the file itself proves. It does not edit anything: moving an entry
-into ## Closed needs the full record merged, which is a judgement call for ARCHIVE.
+Reports only what the files themselves prove. It does not edit anything: moving
+an entry into closed history needs the full record merged, which is a judgement
+call for ARCHIVE.
 """
 
 from __future__ import annotations
@@ -42,8 +41,10 @@ NOT_DONE = re.compile(
 )
 # A pointer sends the reader elsewhere instead of carrying the body: either ## Closed
 # or the task's own archive file. Both are legitimate resting places for the record.
-POINTER = re.compile(r"(see|см\.?)\s*`?(?:##\s*Closed|archive/[^`\s]+\.md)", re.I)
-ARCHIVE_PTR = re.compile(r"see\s*`(archive/[^`]+\.md)`", re.I)
+POINTER = re.compile(r"(see|см\.?)\s*`?(?:##\s*Closed|(?:\.\./)*archive/[^`\s]+\.md)", re.I)
+# Archive links are relative to memory-bank/ in the single-file layout, or usually
+# ../archive/... in a split file. Resolve both forms below.
+ARCHIVE_PTR = re.compile(r"see\s*`([^`\s]*archive/[^`]+\.md)`", re.I)
 
 
 def parse(text: str) -> tuple[dict[str, list[tuple[str, int, str]]], dict[str, int]]:
@@ -112,94 +113,119 @@ def is_done(block: str) -> bool:
     return not NOT_DONE.search(stripped)
 
 
-def check(path: Path) -> list[str]:
-    text = path.read_text(encoding="utf-8")
-    sections, starts = parse(text)
+def backlog_files(project: Path) -> list[Path]:
+    """Return the single backlog file or every file of the split backlog.
 
-    closed_ids: set[str] = set()
-    closed_text = ""
-    for name, entries in sections.items():
-        if is_closed_section(name):
-            closed_ids.update(i for i, _, _ in entries)
-    # An item can be closed inside another record: "Closes FI-050 + FI-052", or named
-    # only by its task id. Treat any ID mentioned in the Closed section as recorded.
-    lines = text.splitlines()
-    for name, start_line in starts.items():
-        if not is_closed_section(name):
-            continue
-        # Slice by the parsed heading line, not text.index(): the literal "## Closed"
-        # also occurs inside queue prose, which silently widened the slice to the
-        # whole file and made every open item look recorded.
-        end = min((s for s in starts.values() if s > start_line), default=len(lines) + 1)
-        closed_text += "\n".join(lines[start_line - 1 : end - 1])
-    closed_ids.update(ID.findall(closed_text))
+    Single-file projects keep memory-bank/backlog.md with no backlog/ directory.
+    Large projects use memory-bank/backlog/*.md (open streams plus closed history)
+    and keep memory-bank/backlog.md as a small index.
+    """
+    memory_bank = project / "memory-bank"
+    files: list[Path] = []
+    index = memory_bank / "backlog.md"
+    if index.is_file():
+        files.append(index)
+    split_dir = memory_bank / "backlog"
+    if split_dir.is_dir():
+        files.extend(sorted(p for p in split_dir.rglob("*.md") if p.is_file()))
+    if not files:
+        raise FileNotFoundError(memory_bank / "backlog.md")
+    return files
 
+
+def check_files(files: list[Path], memory_bank: Path) -> list[str]:
     problems: list[str] = []
+    records: list[tuple[Path, str, str, int, str]] = []
+    closed_ids: set[str] = set()
 
-    for name, entries in sections.items():
-        if is_closed_section(name):
+    for path in files:
+        text = path.read_text(encoding="utf-8")
+        sections, starts = parse(text)
+        lines = text.splitlines()
+        is_closed_file = path.name.lower() == "closed.md"
+        if is_closed_file:
+            closed_ids.update(ID.findall(text))
+            # A closed history file is never an open-work record, even if a heading
+            # was omitted; its content is still scanned for IDs above.
             continue
-        for ident, line, rest in entries:
-            if not is_done(rest):
+        for name, start in starts.items():
+            if not is_closed_section(name):
                 continue
-            # What matters is pointer-vs-body, not the section's name: a grouped bug
-            # list keeps pointers just like a phased queue does.
-            if POINTER.search(rest):
-                arch = ARCHIVE_PTR.search(rest)
-                if arch:
-                    if not (path.parent / arch.group(1)).is_file():
-                        problems.append(
-                            f"{path}:{line}: {ident} points at {arch.group(1)}, "
-                            f"which does not exist."
-                        )
-                elif ident not in closed_ids:
-                    problems.append(
-                        f"{path}:{line}: {ident} points at ## Closed but has no record "
-                        f"there — the pointer is broken."
-                    )
+            end = min((s for s in starts.values() if s > start), default=len(lines) + 1)
+            closed_ids.update(ID.findall("\n".join(lines[start - 1 : end - 1])))
+        for name, entries in sections.items():
+            if is_closed_section(name):
                 continue
-            if ident in closed_ids:
-                problems.append(
-                    f"{path}:{line}: {ident} is closed and recorded in ## Closed, but this "
-                    f"entry under '{name}' still carries the body — reduce it to a pointer."
-                )
-            else:
-                problems.append(
-                    f"{path}:{line}: {ident} marked done under '{name}' with no record in "
-                    f"## Closed — move the full record there, then leave a pointer or delete it."
-                )
+            for ident, line, block in entries:
+                records.append((path, name, ident, line, block))
 
-    # Duplicate top-level records inside one section: the same ID recorded twice.
-    for name, entries in sections.items():
-        seen: dict[str, int] = {}
-        for ident, line, _ in entries:
-            if ident in seen:
+    seen_open: dict[tuple[str, str], tuple[Path, int, str]] = {}
+    for path, name, ident, line, block in records:
+        key = (name, ident)
+        if key in seen_open:
+            first_path, first_line, first_section = seen_open[key]
+            problems.append(
+                f"{path}:{line}: {ident} has a second open record in '{name}' "
+                f"(first at {first_path}:{first_line} in '{first_section}')."
+            )
+            continue
+        seen_open[key] = (path, line, name)
+        if not is_done(block):
+            continue
+        # What matters is pointer-vs-body, not the section's name: a grouped bug
+        # list keeps pointers just like a phased queue does.
+        if POINTER.search(block):
+            arch = ARCHIVE_PTR.search(block)
+            if arch:
+                rel = arch.group(1)
+                if not ((path.parent / rel).is_file() or (memory_bank / rel).is_file()):
+                    problems.append(
+                        f"{path}:{line}: {ident} points at {rel}, which does not exist."
+                    )
+            elif ident not in closed_ids:
                 problems.append(
-                    f"{path}:{line}: {ident} has a second top-level record in '{name}' "
-                    f"(first at line {seen[ident]})."
+                    f"{path}:{line}: {ident} points at ## Closed but has no record "
+                    f"there — the pointer is broken."
                 )
-            else:
-                seen[ident] = line
+            continue
+        if ident in closed_ids:
+            problems.append(
+                f"{path}:{line}: {ident} is closed and recorded in ## Closed, but this "
+                f"entry under '{name}' still carries the body — reduce it to a pointer."
+            )
+        else:
+            problems.append(
+                f"{path}:{line}: {ident} marked done under '{name}' with no record in "
+                f"## Closed — move the full record there, then leave a pointer or delete it."
+            )
 
     return problems
 
 
+def check(path: Path) -> list[str]:
+    """Compatibility wrapper for checking one explicit backlog file."""
+    return check_files([path], path.parent)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("projects", nargs="+", help="project roots containing memory-bank/backlog.md")
+    ap.add_argument("projects", nargs="+", help="project roots containing memory-bank/backlog.md or backlog/")
     ap.add_argument("--quiet", action="store_true", help="print nothing; rely on the exit code")
     args = ap.parse_args()
 
     total = 0
     for root in args.projects:
-        path = Path(root).expanduser() / "memory-bank" / "backlog.md"
-        if not path.is_file():
-            print(f"!! {path}: not found", file=sys.stderr)
+        project = Path(root).expanduser()
+        memory_bank = project / "memory-bank"
+        try:
+            files = backlog_files(project)
+            problems = check_files(files, memory_bank)
+        except (OSError, FileNotFoundError) as exc:
+            print(f"!! {exc}: not found", file=sys.stderr)
             return 2
-        problems = check(path)
         total += len(problems)
         if not args.quiet:
-            print(f"== {path.parent.parent.name}: {len(problems)} violation(s)")
+            print(f"== {project.name}: {len(problems)} violation(s)")
             for p in problems:
                 print(f"   {p}")
 

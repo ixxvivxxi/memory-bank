@@ -32,6 +32,7 @@ The runtime rules below apply everywhere in this workflow; every other `mb-*` sk
 - Browser checks require an actually exposed browser tool or working project Playwright. HTTP success or opening a browser process does not prove visual correctness. If unavailable, report UI verification **skipped**, never verified.
 - Design-tool calls require an actually exposed, authorized integration. None is assumed. Plugin-API snippets in any procedure are conditional examples, not executable through `bash` or `web_fetch`. Without access, use existing local specs or user exports, name stale/unverified facts, and report remote reads/writes unavailable; never invent node IDs or mark sync complete. Honor the adapter's design policy.
 - Check existing services before starting new ones; follow the adapter's start procedure rather than launching isolated pieces. Track managed background jobs and collect their results. Do not mutate live/shared DB records just to verify UI; inspect test isolation first.
+- **Backlog layout and reading.** Use the adapter's **§ Queues** to locate the backlog. Small projects keep everything in `memory-bank/backlog.md`; large projects may split open work into `memory-bank/backlog/*.md` with `memory-bank/backlog.md` as a short index and a separate closed-history file (`memory-bank/backlog/closed.md`). In split mode, search by ID or topic with `grep` across the declared files, then read only the matching entry or the needed open-work file; do not load every file or closed history for ordinary triage. `mb-remaining` reads all declared open-work files but never the closed history. IDs are unique across all backlog files; keep the same section and entry format in every file. `check-backlog.py` validates the single file or the whole split directory.
 - Preserve Memory Bank history, existing backlog IDs and unrelated WIP. A failed test, missing permission or required unperformed verification is reported as incomplete/skipped, not a fabricated success. The multi-agent `workflow` tool is not required by these procedures.
 
 ## Step 0.0: Name the Chat
@@ -49,7 +50,7 @@ If the host exposes chat renaming, use a short task title in the user's language
 
 **If the user runs `mb-van` with no argument:**
 
-Read `memory-bank/backlog.md` and use this English chat example, localized into the user's language:
+Read the adapter-declared open backlog files (never closed history) and use this English chat example, localized into the user's language:
 
 ```
 BACKLOG — What remains
@@ -79,7 +80,7 @@ Check that `memory-bank/` exists with the files the adapter's **§ Memory files*
 
 ## Step 2: Read Current State
 
-Read the operational memory named by the adapter — normally the task file and the current-context file — plus `memory-bank/backlog.md` (check whether the new task resolves an existing item). Read any further reference documents the adapter lists **only when the task touches their subject**.
+Read the operational memory named by the adapter — normally the task file and the current-context file. Search the adapter's open backlog files for the new task's ID or topic (never load closed history for this check). Read any further reference documents the adapter lists **only when the task touches their subject**.
 
 Do not glob-read `creative/`, `reflection/` or `archive/`. Those are history, not routing.
 
@@ -177,7 +178,7 @@ Identify ambiguity that would change scope, level, or routing:
 At any point the table above would say "ask":
 
 1. **A recommended option exists** — a default called out as "(Recommended)", an established codebase convention, or a documented precedent that clearly wins (same bug class already fixed elsewhere the same way, an existing pattern in a sibling file) → **pick it automatically.** Record it as a `### Assumptions` entry in the task file naming the choice and why. Continue.
-2. **No recommended option exists — a genuine judgment call only the user can make** (a product/UX trade-off with no objectively-better answer, a scope decision that changes what gets built, a risk call on shared/live data with no safe default, anything where two reasonable engineers would disagree) → **do not guess, and do not leave the task half-open waiting for an answer nobody is there to give.** Back out cleanly using the **Skip Procedure** `mb-autopilot`'s Step 3 defines (revert any files this task already touched, reset the task and context files to their ready state, update the relevant `backlog.md` entry in place with `⏸ **Needs your decision**` plus the concrete question and candidate options, written the way an `ask_user_question` prompt would be framed) — then report plainly what's undecided and stop. The only difference from a batch run: there is no next queue item to fall through to, so the invocation ends here.
+2. **No recommended option exists — a genuine judgment call only the user can make** (a product/UX trade-off with no objectively-better answer, a scope decision that changes what gets built, a risk call on shared/live data with no safe default, anything where two reasonable engineers would disagree) → **do not guess, and do not leave the task half-open waiting for an answer nobody is there to give.** Back out cleanly using the **Skip Procedure** `mb-autopilot`'s Step 3 defines (revert any files this task already touched, reset the task and context files to their ready state, update the relevant entry in the adapter's owning backlog file in place with `⏸ **Needs your decision**` plus the concrete question and candidate options, written the way an `ask_user_question` prompt would be framed) — then report plainly what's undecided and stop. The only difference from a batch run: there is no next queue item to fall through to, so the invocation ends here.
 
 **Standing guardrails — always rule 2, never a recommended default:**
 - Anything needing `git push`, `--force`, or a destructive `git reset`/`clean`.
@@ -242,6 +243,8 @@ After analysis, report the complexity and next steps. This is an English chat ex
 > - **Level 4:** `mb-plan` → `mb-creative` → `mb-build` → `mb-reflect` → `mb-archive`.
 
 **When to use `mb-feature`:** creating or significantly changing a user-visible screen; rewriting an existing module to comply with current conventions; any task that should end with updated documentation and a changelog/release entry. The adapter's **§ Policies** says whether this orchestrator is enabled and what its design source is.
+
+**Inside a routed `mb-go`/`mb-resume` run**, VAN does not stop after reporting complexity or ask the user whether to continue. Record the stage as done through the runner and return to the route loop, which starts the next stage itself unless a runner gate or real blocker stops it. The next-step message above is for a standalone invocation only.
 
 ---
 

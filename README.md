@@ -87,7 +87,11 @@ From the installed project root:
 python3 .agents/memory-bank/scripts/check-updates.py .
 ```
 
-This queries stable tags from the repository recorded in the install manifest. It never writes to the project or applies an update. For the public upstream, the checker uses HTTPS and needs Git but no GitHub credentials. See the [release and update guide](docs/releases.md) for versioning, Conventional Commits, and upgrading from an older manifest, and the [changelog](CHANGELOG.md) for release contents.
+This queries stable tags from the repository recorded in the install manifest. It never writes to the project or applies an update. For the public upstream, the checker uses HTTPS and needs Git but no GitHub credentials. `mb-status`, `mb-go` and `mb-resume` also run this check as a best-effort read-only warning: if a newer stable release exists, they report the installed and latest versions and the update route; lookup failures never block work. See the [release and update guide](docs/releases.md) for versioning, Conventional Commits, and upgrading from an older manifest, and the [changelog](CHANGELOG.md) for release contents.
+
+## Large backlogs
+
+A small project can keep its backlog in `memory-bank/backlog.md`. For a large project, split open work into files under `memory-bank/backlog/` and keep `memory-bank/backlog.md` as a short index. Put closed history in `memory-bank/backlog/closed.md` so it is not loaded during normal triage. Declare the open files and their roles in the project adapter (`memory-bank/workflow.md` § Queues); skills then search by ID or topic and read only the relevant entry or open file. IDs remain unique across all files. Both layouts use the same `##` section and `- **ID** — ...` entry format.
 
 ## Backlog checks
 
@@ -96,7 +100,7 @@ scripts/check-backlog.py "$HOME/projects/project-name"
 scripts/check-backlog.py --quiet "$HOME/projects/project-name"  # exit code only, for CI
 ```
 
-The checker reports completed items in open sections, missing counterparts in `## Closed`, queue entries that still contain task text instead of a reference, and duplicate records. It never writes to the backlog. Merging and moving records is part of ARCHIVE.
+The checker reports completed items in open sections, missing counterparts in `## Closed`, queue entries that still contain task text instead of a reference, and duplicate open records. In split mode it scans `memory-bank/backlog.md` and `memory-bank/backlog/**/*.md` together and resolves archive links relative to the split file or `memory-bank/`. It never writes to the backlog. Merging and moving records is part of ARCHIVE.
 
 ## Where to make changes
 

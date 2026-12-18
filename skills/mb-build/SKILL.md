@@ -208,13 +208,15 @@ Update the current-context file.
 
 ## Step 7: State Next Step
 
-> **BLOCKING:** Every BUILD response MUST end with the block below — no exceptions, no matter how simple the task or how many sub-procedures ran. If checks pass and memory is updated but this block is missing, the BUILD is incomplete.
+> **BLOCKING for a standalone BUILD invocation:** Every standalone BUILD response MUST end with the block below — no exceptions, no matter how simple the task or how many sub-procedures ran. If checks pass and memory is updated but this block is missing, the BUILD is incomplete.
 
 Use the structure and meaning below. This is an English chat example; localize it into the user's language unless asked otherwise:
 
 > **BUILD complete.**
 >
 > Next: `mb-reflect` — review the implementation and capture lessons learned.
+
+**Inside a routed `mb-go`/`mb-resume` run**, do not stop after the block or wait for the user to run `mb-reflect`: record the stage through the runner and continue with the next route stage (checks/review/reflect as the runner dictates) until a runner gate, real question, or blocker stops the run. The standalone blocking rule must not turn an internal stage into a manual checkpoint.
 
 ---
 

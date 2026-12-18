@@ -41,9 +41,9 @@ If the adapter names queue documents outside `backlog.md` (a client task list, a
 
 Continue to Step 3 even when a client or phase item is open or blocked. When such queues exist, the output list must include them as their own group — the general backlog alone is not the full picture.
 
-### 2b. Named module queues inside backlog.md
+### 2b. Named module queues inside backlog files
 
-Read `memory-bank/backlog.md`. Look for **named phased/priority-queue sections** — headers like `## <Module> — phased queue`. These differ from the generic `## Tech Debt` / `## Feature Ideas`: they track a numbered sequence the user explicitly asked to work through **in order**.
+Read the adapter's **§ Queues** to locate the backlog. In the default single-file layout, read `memory-bank/backlog.md`; in a split layout, read only the declared open queue files, never the closed-history file. Look for **named phased/priority-queue sections** — headers like `## <Module> — phased queue`. These differ from the generic `## Tech Debt` / `## Feature Ideas`: they track a numbered sequence the user explicitly asked to work through **in order**.
 
 For each such section, scan top to bottom for the first still-open item.
 
@@ -68,7 +68,7 @@ Only conclude an item is genuinely open when neither signal fires.
 
 ## Step 3: Open task list
 
-Read `## Tech Debt` / `## Feature Ideas` **regardless of whether external or module queues have open items**. Exclude `## Closed`, explicitly completed/won't-do entries and cancelled tasks. Keep any `## On Hold` section separate: never recommend paused work or silently resume cancelled research.
+Read `## Tech Debt` / `## Feature Ideas` from the adapter's open backlog files **regardless of whether external or module queues have open items**. In a split layout, locate the relevant files/sections via the adapter instead of loading closed history; use search for large sections and read only entries needed for the summary. Exclude `## Closed`, explicitly completed/won't-do entries and cancelled tasks. Keep any `## On Hold` section separate: never recommend paused work or silently resume cancelled research.
 
 **Pick the listing mode from the adapter, then follow it:**
 
@@ -145,7 +145,7 @@ Recommendation: TD-XXX — <title>
 To start, ask to apply `mb-van` to TD-XXX, choose another from the list, or start something new.
 ```
 
-When the list was scaled down for size, say so and point to `memory-bank/backlog.md` for the rest.
+When the list was scaled down for size, say so and point to the adapter's backlog index or open files for the rest.
 
 **Worked example of sufficient context** (a historical observation, not a fresh diagnosis):
 

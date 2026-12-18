@@ -5,7 +5,7 @@ description: "Autonomous backlog runner: drives a batch of items through VAN→A
 
 # AUTOPILOT — Autonomous Backlog Runner
 
-Drives one or more `memory-bank/backlog.md` items through the full `mb-van → mb-plan → mb-creative → mb-build → mb-reflect → mb-archive` lifecycle **without stopping to ask the user anything**, using the Autonomous Decision Rule in place of every "ask the user" instruction those skills normally contain.
+Drives one or more items from the adapter's backlog files (`memory-bank/backlog.md` or a split `memory-bank/backlog/*.md` layout) through the full `mb-van → mb-plan → mb-creative → mb-build → mb-reflect → mb-archive` lifecycle **without stopping to ask the user anything**, using the Autonomous Decision Rule in place of every "ask the user" instruction those skills normally contain.
 
 **Read `memory-bank/workflow.md` first** — the adapter supplies memory filenames, check commands, queue schemes and the policies that decide what must be skipped. The runtime contract lives in [mb-van](../mb-van/SKILL.md) § Runtime contract.
 
@@ -41,7 +41,7 @@ Before any writes, read installed runner status (`python3 .agents/memory-bank/sc
 
 For an explicit list of IDs, resolve each against the adapter's backlog or named queues, preserve the user's order, and do not substitute other tasks. An explicit ID is in scope regardless of kind. Report missing, ambiguous, closed, held, or blocked entries without changing them. Apply any cap to the resulting queue. The ordering below applies only to filter-based scopes.
 
-Read `## Tech Debt` (and `## Feature Ideas` if in scope). For each open item — not `✅ Done`/`## Closed`, not in progress, not already tagged `⏸ Needs your decision` from a prior run — judge whether it belongs to the requested scope: by explicit ID, module keyword, file path mentioned in the text, or obvious subject matter. This is a one-time judgment at the *start* of the run, not something to re-litigate per item.
+Read `## Tech Debt` (and `## Feature Ideas` if in scope) from the adapter's open backlog files only; in a split layout use the files named in **§ Queues**, never closed history. For each open item — not `✅ Done`/`## Closed`, not in progress, not already tagged `⏸ Needs your decision` from a prior run — judge whether it belongs to the requested scope: by explicit ID, module keyword, file path mentioned in the text, or obvious subject matter. This is a one-time judgment at the *start* of the run, not something to re-litigate per item.
 
 Order by ID ascending (oldest first) within Tech Debt, then Feature Ideas — **except**: if a cluster of items shares a discovery tag from one session (e.g. `_Discovered: manual testing · <date>_`, the user personally dictating them during a test pass) and the scope plausibly refers to that same session ("bugs I dictated", "bugs I found", a matching module name, or simply no more specific anchor), put that whole cluster **first**, ID-ascending within itself.
 
@@ -65,7 +65,7 @@ When Step 2 lands on "skip", do this before moving on — leave nothing half-don
 2. `git status` / `git diff` — identify exactly which files this item touched since its `mb-van` started.
 3. Revert only this item's exact edits, including within files that also contain unrelated changes. Remove only files this item created that have not been edited by anyone else. Do not use blanket restores or cleans. If ownership is uncertain or rollback cannot be verified, stop the batch and report the remaining changes.
 4. Restore the task and context sections changed by this item to their pre-item state without disturbing other notes. Do **not** create reflection/archive docs for a skipped item.
-5. Update the item's `backlog.md` entry in place: prepend `⏸ **Needs your decision**` and append a short, concrete write-up of exactly what is undecided and the candidate options — framed the way an `ask_user_question` prompt would be, so the user can resolve it in one read later by applying `mb-van` to the item ID. `backlog.md` is what `mb-van` and `mb-focus` already read, so this is sufficient storage.
+5. Update the item's entry in its owning backlog file in place (the adapter's § Queues identifies the file in a split layout): prepend `⏸ **Needs your decision**` and append a short, concrete write-up of exactly what is undecided and the candidate options — framed the way an `ask_user_question` prompt would be, so the user can resolve it in one read later by applying `mb-van` to the item ID. The backlog file is what `mb-van` and `mb-focus` already read, so this is sufficient storage.
 6. Note it in the run report as skipped, with the one-line reason.
 7. Continue to the next item.
 
@@ -112,7 +112,7 @@ Completed (N):
   ✅ TD-107 — <one-line summary>  → archive/archive-<id>.md
 
 Skipped, decision needed (M):
-  ⏸ TD-124 — <one-line: what's undecided>  → backlog.md, flagged
+  ⏸ TD-124 — <one-line: what's undecided>  → backlog (flagged)
 
 Optional adjacent work picked up (K):
   ✅ TD-XXX — <one-line, found while working on TD-107>
@@ -130,7 +130,7 @@ If a pattern emerges across *multiple* skipped items (three items blocked on the
 - ✓ `✅ TD-341 — the same list of internal fields was duplicated across three files; moved it to a shared location`
 - ✓ `⏸ TD-340 — renaming contract resources needs a decision: two models share the name `contract` after the change. Options (a) and (b) are recorded in the backlog`
 
-A skipped item's line must name **what is undecided** concretely enough to answer without opening `backlog.md` — the same bar `mb-focus` sets.
+A skipped item's line must name **what is undecided** concretely enough to answer without opening the backlog file — the same bar `mb-focus` sets.
 
 ---
 

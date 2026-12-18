@@ -7,8 +7,11 @@ This file defines project-specific paths, commands, policies, and evidence requi
 Use `mb-go <ID or description>` to start a routed run, `mb-status` to inspect it, `mb-gate <decision> [comment]` to record an explicit decision, and `mb-resume` to continue from disk. DSH: ask for the skill by name. Pi: use `/mb-go` and the other installed wrappers. Codex: use `$mb-go` and the other installed skills. Do not assume a standalone skill has a slash wrapper, and do not introduce unprefixed aliases such as `/plan`.
 
 - During a routed run, `.agents/memory-bank/scripts/mb-run.py` owns stage transitions and is the only writer of `memory-bank/.run/`. Task artifacts preserve scope and evidence; they do not override the recorded stage. Never mix runners or edit run JSON to unblock a task.
+- `mb-go`, `mb-gate`, and `mb-resume` drive the whole route automatically through internal stages (VAN, PLAN, CREATIVE, BUILD, CHECKS, REVIEW, REFLECT) until a runner decision gate, a real question, a required permission/project-policy block, or completion. Do not add a confirmation or "next command" checkpoint after an internal stage. Only the runner's decision gates and explicit policy gates (for example production deploy, shared-data mutation, paid service, required design approval) stop for the user.
 - When a user requests a standalone stage, execute just that stage. `mb-van` without arguments shows backlog, `mb-focus` and `mb-remaining` are read-only, and `mb-feature` and `mb-autopilot` require explicit requests. Use the actual runner route for `mb-go`, not the standalone procedures' suggestions. Do not overwrite another unfinished task.
-- `mb-archive` is separate and explicit. It archives the completed task, updates backlog and resets the completed task record under project policy; it is not part of `mb-go` and does not authorize a push.
+- A completed run is automatically archived and locally committed when required evidence is recorded and project policy allows it, without a separate request and never with an automatic push. `mb-archive` remains available as an explicit command and for routes/policies where automatic archiving is not allowed.
+- If this project has older instructions (in `CLAUDE.md`, `AGENTS.md`, or this file) requiring an "ok" after every stage, treat them as governing product/design deliverables, not as extra Memory Bank stage gates; update them so they do not contradict the route loop. Keep safety gates for actions with external side effects.
+- Update warning: `mb-status`, `mb-go`, and `mb-resume` make a best-effort, read-only `check-updates.py` lookup and mention a newer stable release with the installer update route; no network result or lookup failure blocks work, and nothing is updated implicitly.
 - Keep command names, flags, IDs, and machine statuses (`VAN complete`, `PLAN complete`, etc.) unchanged. Chat replies, clarifications, gate questions, and summaries follow the user's language unless they ask otherwise. Use this project's existing conventions for artifact language: `<specify if needed>`.
 
 ## Memory files
@@ -19,7 +22,8 @@ Use `mb-go <ID or description>` to start a routed run, `mb-status` to inspect it
 | --- | --- | --- |
 | `memory-bank/tasks.md` | Active task: goal, checklist, current status, next step, decisions and evidence links | Up to 150 short lines / 15 KiB |
 | `memory-bank/<activeContext.md or context.md>` | Current constraints, blockers, decisions and links; not a run log | Up to 60 short lines / 8 KiB |
-| `memory-bank/backlog.md` | Open/closed TD/FI items and module queues; IDs unique across the backlog | — |
+| `memory-bank/backlog.md` | Backlog: the single file (default) or a short index when split; IDs unique across all backlog files | Keep small; move closed history out when it grows |
+| `memory-bank/backlog/` | Optional split layout: open streams/queues in separate `.md` files and closed history in `closed.md` | Read only declared open files needed for the action |
 
 Additional files that actually exist: `<e.g. progress.md, projectbrief.md, rules.md>`.
 
@@ -100,8 +104,11 @@ Treat archive, reflection, and progress as history: append rather than rewrite.
 ## Queues
 
 - Backlog IDs: `TD-NNN`, `FI-NNN` `<plus project prefixes, if any>`.
+- Backlog layout: `<single file memory-bank/backlog.md | split directory memory-bank/backlog/ with index memory-bank/backlog.md>`.
+- If split, list each open-work file and its role/ordering, e.g. `memory-bank/backlog/registry.md` (named queue), `memory-bank/backlog/tech-debt.md` (`## Tech Debt`), `memory-bank/backlog/feature-ideas.md` (`## Feature Ideas`), and `memory-bank/backlog/closed.md` (closed history — never read for ordinary triage). Use one file per queue/category or split large sections by area; keep IDs unique across all files.
 - Named queues: `<sections or none>`.
 - External sources of open work: `<files or none>`.
+- Reading rule: search by ID/topic and read only relevant entries/open files; `mb-remaining` reads all open files, never closed history.
 
 ## Completion and revalidation
 

@@ -17,7 +17,7 @@ Before changing archive, backlog, or completion records, apply the [full-suite g
 
 ## Step 2: Read All Task Documentation
 
-The task file, the reflection document where the route has one, or the review verdict and evidence for a review-only run; the project's progress/status document if the adapter lists one; the task's creative documents if any; and `memory-bank/backlog.md` (to append to, not overwrite).
+The task file, the reflection document where the route has one, or the review verdict and evidence for a review-only run; the project's progress/status document if the adapter lists one; the task's creative documents if any; and only the relevant backlog files identified by the adapter's **§ Queues** (append or update in place, never overwrite unrelated entries; in a split layout never load closed history except the entry being closed).
 
 ## Step 3: Harvest Tech Debt and Feature Ideas
 
@@ -41,9 +41,10 @@ Do not leave a freshly forked primitive unrecorded because "it works" — it wor
 and by then nobody remembers which one is canonical. Naming both paths at the moment of creation is what makes
 the item fixable later.
 
-**Update `memory-bank/backlog.md`:**
-- Append new TD items under `## Tech Debt` with a unique `TD-NNN` ID (increment from the last existing one)
+**Update the adapter's backlog files:**
+- Append new TD items under `## Tech Debt` with a unique `TD-NNN` ID (increment from the last existing one across all declared files)
 - Append new ideas under `## Feature Ideas` with `FI-NNN`
+- In split mode, write to the file named for that section/queue in **§ Queues**; search existing IDs across all files before assigning one. Keep closed history in the designated closed file (normally `memory-bank/backlog/closed.md`) rather than reopening all of it.
 - Entry format:
   ```
   - **TD-NNN** — [description]. [Context if needed.]
@@ -80,10 +81,11 @@ Write the language the rest of the file uses, and keep the title out of the poin
 
 An entry that is done but has no twin under `## Closed` is **not** a duplicate — it is the queue's own history. Leave it alone. `## Closed` + pointer will always share the ID, so "appears in both sections" is normal for queues and must not be read as a defect.
 
+In a split layout, paste the complete record under `## Closed` in the designated closed-history file (normally `memory-bank/backlog/closed.md`), then update or remove the open entry in its own file. `see ## Closed` remains valid; archive links inside a split file must be relative to that file (for `memory-bank/backlog/closed.md`, typically `../archive/archive-[task_id].md`). Never copy the closed history into the index or open files.
+
 **Verify mechanically, not by re-reading.** From the project root run `python3 .agents/memory-bank/scripts/check-backlog.py .`
 after editing the backlog: it reports done items left in an open section, missing `## Closed` twins, queue
-lines that still carry a body instead of a pointer, and duplicate records. Prose alone did not hold — one
-project accumulated 93 such violations while this rule was already written here.
+lines that still carry a body instead of a pointer, and duplicate records in the same section (including when a section is split across files). On a split backlog it scans `memory-bank/backlog.md` plus `memory-bank/backlog/**/*.md`. Prose alone did not hold — one project accumulated 93 such violations while this rule was already written here.
 
 **Test a new rule against the real data before trusting it.** A pointer template written as `(task-id, date)` looks correct and still flags legitimately commit-closed entries as violations. A rule that does not cover the cases already in the file will either be ignored or, worse, get correct entries "fixed". When the rule and the data disagree, check which one is wrong before editing either.
 

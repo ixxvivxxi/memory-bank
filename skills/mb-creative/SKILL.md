@@ -62,7 +62,7 @@ Identify decisions that depend on user or business preference, not only on code:
 | Domain or role rule not stated in task | PLAN or code already fixed the constraint |
 | Stakeholder must choose between equally valid designs | |
 
-At any point the table would say "ask": if one option has a documented precedent or a clearly-marked "(Recommended)" default → pick it, record it under `### User Decisions` as an auto-applied assumption (name the choice and why), proceed. If it is a genuinely **subjective** call with no technically-superior option, don't guess: back out via the Skip Procedure `mb-autopilot`'s Step 3 defines (revert this component's own touched files if any, leave the overall task status intact for the components that *did* get a decision), flag the specific undecided component in `backlog.md` with `⏸ **Needs your decision**` and the concrete options, and continue with the remaining components rather than blocking the whole pass on one subjective call.
+At any point the table would say "ask": if one option has a documented precedent or a clearly-marked "(Recommended)" default → pick it, record it under `### User Decisions` as an auto-applied assumption (name the choice and why), proceed. If it is a genuinely **subjective** call with no technically-superior option, don't guess: back out via the Skip Procedure `mb-autopilot`'s Step 3 defines (revert this component's own touched files if any, leave the overall task status intact for the components that *did* get a decision), flag the specific undecided component in the adapter's owning backlog file (see **§ Queues**) with `⏸ **Needs your decision**` and the concrete options, and continue with the remaining components rather than blocking the whole pass on one subjective call.
 
 **How to ask:** present options **before** asking; discrete preference → `ask_user_question` with 2–4 options (recommended first); missing context → chat, tying each question to the option it unlocks. Never invent fake alternatives for format.
 
@@ -112,6 +112,8 @@ English chat example; localize it into the user's language unless asked otherwis
 > **CREATIVE complete.** Design decisions documented in `memory-bank/creative/creative-[name].md`.
 >
 > Run `mb-build` to implement.
+
+**Inside a routed `mb-go`/`mb-resume` run**, do not stop after this message or ask for `mb-build`. Record the stage through the runner and continue with the route loop until a runner gate or real blocker. The next-step message applies only to a standalone invocation.
 
 ---
 

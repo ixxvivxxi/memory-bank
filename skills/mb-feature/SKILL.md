@@ -69,7 +69,7 @@ Gaps → what to implement:
   ☐ Documentation and release history: [what to update]
 ```
 
-**Ask when the user is present; auto mode only for unattended runs** (see [mb-van](../mb-van/SKILL.md) Step 2.6). Proceed without asking when a recommended default exists — an established convention, an obvious reading of conflicting sources, an explicit rule in `AGENTS.md`. When a decision is genuinely ambiguous with no such default and the user is steering interactively, ask ONE targeted question; otherwise back out via the Skip Procedure and flag it in `backlog.md` with the concrete question rather than guessing.
+**Ask when the user is present; auto mode only for unattended runs** (see [mb-van](../mb-van/SKILL.md) Step 2.6). Proceed without asking when a recommended default exists — an established convention, an obvious reading of conflicting sources, an explicit rule in `AGENTS.md`. When a decision is genuinely ambiguous with no such default and the user is steering interactively, ask ONE targeted question; otherwise back out via the Skip Procedure and flag it in the adapter's owning backlog file (see **§ Queues**) with the concrete question rather than guessing.
 
 ## Step 3: Backend (if needed)
 

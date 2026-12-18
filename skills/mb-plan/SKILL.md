@@ -73,7 +73,7 @@ Identify gaps that would change the plan, file list, or success criteria:
 | Dependency on external system/API not visible in code | Creative phase will cover design choices |
 | Priority or phasing unclear (what ships first) | |
 
-At any point the table would say "ask": a recommended default (established pattern, obvious approach) → pick it, record it under `### Assumptions` in the task file, continue. A genuine trade-off with no clear winner belongs in `mb-creative`, not here; note it as a creative phase to run, or if it blocks even the plan's shape, back out via the Skip Procedure and flag it in `backlog.md`.
+At any point the table would say "ask": a recommended default (established pattern, obvious approach) → pick it, record it under `### Assumptions` in the task file, continue. A genuine trade-off with no clear winner belongs in `mb-creative`, not here; note it as a creative phase to run, or if it blocks even the plan's shape, back out via the Skip Procedure and flag it in the adapter's owning backlog file (see **§ Queues**).
 
 **How to ask:** discrete choices → `ask_user_question`; open gaps → chat, 1–3 concrete questions per round. Reference code. English example to localize into the user's language: "In `path/file` … — should we …?"
 
@@ -184,6 +184,8 @@ English chat example; localize it into the user's language unless asked otherwis
 >
 > - If creative phases identified → run `mb-creative`.
 > - Otherwise → run `mb-build`.
+
+**Inside a routed `mb-go`/`mb-resume` run**, this is not a stopping point: let the runner record PLAN as done and continue to the next stage itself (or to `gate1` when the route has one). Do not ask the user to run `mb-creative`/`mb-build` or to confirm transition. The message above is for a standalone invocation only.
 
 ---
 
