@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.6.1] — 2026-12-21
+
+- Put a complete copyable next command with actual IDs and arguments in every result block (`/mb-go HOST-044`, `/mb-resume`, `/mb-focus`, full `/mb-gate ...` commands), and end `mb-focus` recommendations with `/mb-go <ID>`.
+
 ## [0.6.0] — 2026-12-21
 
 - Add a canonical result block for Memory Bank command responses: task ID/title, stage, status, mode, level, result, checks, review, gate, and next action, with project adapters allowed to pin exact labels.
