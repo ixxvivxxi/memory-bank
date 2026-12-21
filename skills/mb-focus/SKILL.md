@@ -79,10 +79,10 @@ Read `## Tech Debt` / `## Feature Ideas` from the adapter's open backlog files *
 
 The list may be compact; it may not be absent.
 
-**Print the list before the recommendation.** Include a group for each source that has open items — external client/phase queues from Step 2a, module queues from 2b, Tech Debt, Feature Ideas — plus a separate On Hold line with a link when held work exists.
+**Print the list before the recommendation.** Include a group for each source that has open items — external client/phase queues from Step 2a, module queues from 2b, Tech Debt, Feature Ideas — plus a separate On Hold line with a link when held work exists. Do not accompany it with a separate one-line summary such as `Open Feature Ideas: FI-020, FI-021` or any bare-ID recap; the full list and the recommendation are the whole output.
 
 - One concrete line per ID: which page/component/process changes and what actually needs doing. State blockers on that same line.
-- Do not collapse different IDs into a vague shared category, and do not replace the list with counts, a link, or only the recommended item.
+- Do not collapse different IDs into a vague shared category, and do not replace the list with counts, a link, only the recommended item, or a mini-summary such as `Open Feature Ideas: FI-020, FI-021` / a bare list of IDs. Every open item gets its own line with a plain-language clause.
 - For an empty category say "none". Deduplicate by ID/work across sources; link the source files rather than repeating historical completion notes.
 
 **Recommend ONE item**, separately from the list. Weigh:

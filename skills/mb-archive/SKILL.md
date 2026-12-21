@@ -139,7 +139,7 @@ Closed: [date] · Level: [N] · Route: [type]
 [Commands with actual results, date and environment. Link manual verification or name what was skipped.]
 
 ## Where to look next
-[Relative links to the reflection, design decisions and updated living docs, where relevant. Include each new backlog ID and what it tracks. Say which required docs were not updated and why.]
+[Relative links to the reflection, design decisions and updated living docs, where relevant. Include each new backlog ID and what it tracks. Say which required docs were not updated and why. Do not put a mini open-work list or bare IDs here; the full open-work list and recommendation are the `mb-focus` handoff after this archive.]
 ```
 
 ## Step 5: Reset Operational Memory
@@ -189,7 +189,7 @@ Only skip the commit when the task's work is **already fully committed** before 
 
 ## Step 7: Confirm Completion + Hand Off to `mb-focus`
 
-After the commit (or a confirmed skip), print the canonical result block (project adapter's § Command output, or the default from [mb-resume](../mb-resume/SKILL.md) § Report the stop or outcome/ [mb-status](../mb-status/SKILL.md)). Use `Stage: archive`, `Status: done`, and put the archive link, commit hash or why it is pending, new backlog IDs, and leftover unrelated changes in `Result`; put the full-suite gate result in `Checks`, the review verdict (or `—`) in `Review`, `Gate: none`, and `Next: \`/mb-focus\``. Keep the fixed field order and labels; localize the values. After the `mb-focus` list, end its recommendation with the exact `/mb-go <actual ID>` command to copy.
+After the commit (or a confirmed skip), print the canonical result block (project adapter's § Command output, or the default from [mb-resume](../mb-resume/SKILL.md) § Report the stop or outcome/ [mb-status](../mb-status/SKILL.md)). Use `Stage: archive`, `Status: done`, and put the archive link, commit hash or why it is pending, new backlog IDs, and leftover unrelated changes in `Result`; put the full-suite gate result in `Checks`, the review verdict (or `—`) in `Review`, `Gate: none`, and `Next: \`/mb-focus\``. Keep the fixed field order and labels; localize the values. Keep the block concise: detailed evidence belongs in the archive, not repeated both in a long narrative and in the block. If a narrative is useful, use at most 3–5 short bullets before the block and do not restate commit/check/review/archive facts from the block. Do not add a separate mini-list of open items or bare IDs; the full `mb-focus` list follows the block. After the `mb-focus` list, end its recommendation with the exact `/mb-go <actual ID>` command to copy, and put any update warning at the very end.
 
 Then load/read **mb-focus**, execute it, and continue — it reads the now-reset memory and prints the current focus plus a recommendation. Do not duplicate that logic here; `mb-focus` is also invokable standalone, so it stays in one place.
 

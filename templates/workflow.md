@@ -18,6 +18,8 @@ Use `mb-go <ID or description>` to start a routed run, `mb-status` to inspect it
 
 End every command response that reports a run, stage, gate, archive, or failure (including standalone stage commands) with the same compact result block. Keep the field order and labels fixed across projects; use the exact labels below in chat, or the project's pinned translation when this adapter specifies one. Use `—` for a field that does not apply. A standalone stage command uses the same fields (with its stage name and `Mode: —` when no route is active). Do not replace the block with a different heading or prose summary. Pure list views (`mb-van` without arguments, `mb-focus`, `mb-remaining`) keep their list format.
 
+Keep the block itself short: one sentence or phrase per field. Detailed evidence belongs in the linked archive/task/reflection; do not repeat the same commit, checks, review, or archive facts both in the block and in prose. If a longer explanation is useful, put it before the block as at most 3–5 short bullets and do not restate the block's fields there. Do not add a second summary of open items or bare IDs outside the `mb-focus` list.
+
 ```text
 **Memory Bank — [ID] · [short title]**
 Stage: `[stage]` · Status: `[status]` · Mode: `[mode]` · Level: [N]
@@ -38,7 +40,7 @@ Next: `/mb-focus` — [optional short explanation]
 
 `Next` must be the complete runnable command in the host's invocation syntax with actual IDs and arguments, wrapped in backticks: not just a stage name, label or `<ID>` placeholder. Use `/mb-go HOST-044` (not `mb-go` or `mb-go <ID>`), `/mb-resume`, `/mb-focus`, `/mb-archive`, and the host's `$mb-*` form for Codex. For an open gate, give each applicable full command with its effect in `Next`, e.g. `/mb-gate approve`, `/mb-gate reject <comments>`, `/mb-gate stop`, or `/mb-gate continue <answer>`; a placeholder is allowed only for input that only the user can supply. With no active run, prefer `/mb-focus` for a recommendation or `/mb-go <actual ID>` when a specific item is already chosen.
 
-If a newer Memory Bank release is available, append one line after the block: `Update: installed [X], latest [Y] — [update route].` A finished or archived run puts the archive link, commit hash, and new backlog IDs in `Result`; `mb-archive` still prints the `mb-focus` list after the block, ending with the recommended `/mb-go <actual ID>` command.
+If a newer Memory Bank release is available, append one line at the very end of the response (after any `mb-focus` list): `Update: installed [X], latest [Y] — [update route].` A finished or archived run puts the archive link, commit hash, and new backlog IDs in `Result`; `mb-archive` still prints the `mb-focus` list after the block, ending with the recommended `/mb-go <actual ID>` command.
 
 ## Memory files
 
