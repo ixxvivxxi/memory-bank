@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.6.2] — 2026-12-21
+
+- Complete the `mb-focus` handoff after automatic archiving: print the full open-work list with a plain-language description for every ID and one self-contained recommendation; reject bare-ID mini-summaries.
+- Make final command output readable: one concise result block, no duplicated commit/check/review facts in prose, and the update warning at the very end after the focus list.
+
 ## [0.6.1] — 2026-12-21
 
 - Put a complete copyable next command with actual IDs and arguments in every result block (`/mb-go HOST-044`, `/mb-resume`, `/mb-focus`, full `/mb-gate ...` commands), and end `mb-focus` recommendations with `/mb-go <ID>`.
