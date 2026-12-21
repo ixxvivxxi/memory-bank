@@ -31,6 +31,20 @@ Use the installed route and the actual `active.stage`, not a fixed sequence or t
 
 ## Report the stop or outcome
 
+**Mandatory output block.** End every command response with the project adapter's canonical result block (`memory-bank/workflow.md` § Command output), or with this default when the adapter does not define one. Keep the field order and labels fixed in the user's language; use the exact labels the adapter pins. Fill what is known and use `—` for fields that do not apply:
+
+```text
+**Memory Bank — [ID] · [short title]**
+Stage: `[stage]` · Status: `[status]` · Mode: `[mode]` · Level: [N]
+Result: [what just happened]
+Checks: [last check command and exit/outcome, or —]
+Review: [verdict and reviewer, or —]
+Gate: [open question, or none]
+Next: [exact next action or command]
+```
+
+Put an open gate's concrete command examples (approve/reject/stop, or continue with the answer) in `Next`; a finished/archived run puts the archive link, commit hash, and new backlog IDs in `Result`. Append the update warning as one `Update:` line after the block. The block is the summary, not a replacement for required details or the `mb-focus` list after archive.
+
 At every stop, say which task and stage just finished (if any), which stage the runner currently records, whether the task itself is finished or still active, and why execution stopped. Then name the exact next step: what the agent will do automatically now, or what command, decision, access or action the user needs to provide. Before recommending a command or another task, re-read `status --json` and distinguish a finished run from an active or blocked one; a finished investigation with unresolved findings is not the same as an unfinished investigation. Report a precise next action the user can actually take now, respecting the host's supported invocation syntax, permissions and project policy:
 
 - **Open gate:** explicitly say that the task is waiting for the user's answer, give its ID, translate the actual question faithfully, and link its evidence. In every message that stops at an open gate, show the applicable commands with their effects, adapted to the current host: DSH/Pi `/mb-gate`, Codex `$mb-gate`, or a plain request to apply `mb-gate` if no supported slash syntax is known. Never merely say “record the answer” or recommend a new task. For `gate1`/`gate2`, show `mb-gate approve`, `mb-gate reject <comments>` and `mb-gate stop` and explain each. For `question`, show `mb-gate continue <your actual answer>` and `mb-gate stop`; say a bare `continue` is not an answer. For `limit`, show `mb-gate continue` to authorize one extra attempt and `mb-gate stop`. These are examples, not implicit choices: never fabricate the user's answer or infer consent. Explain that a successfully recorded answer resumes the same run in the same turn; no separate `mb-resume` is needed unless continuation is blocked. Do not ask for passwords, tokens or secrets in the comment; direct the user to a safe authorized channel instead. For details see [mb-gate](../mb-gate/SKILL.md).

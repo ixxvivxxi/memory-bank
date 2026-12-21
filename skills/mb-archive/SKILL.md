@@ -189,17 +189,11 @@ Only skip the commit when the task's work is **already fully committed** before 
 
 ## Step 7: Confirm Completion + Hand Off to `mb-focus`
 
-After the commit (or a confirmed skip), print the completion block. This is an English chat example; localize it into the user's language unless asked otherwise:
-
-```
-ARCHIVE complete. Task `[task-id]` archived.
-Commit: `[short-hash]` [subject] — [N] files
-Leftover unrelated changes: [none | list of paths]
-```
+After the commit (or a confirmed skip), print the canonical result block (project adapter's § Command output, or the default from [mb-resume](../mb-resume/SKILL.md) § Report the stop or outcome/ [mb-status](../mb-status/SKILL.md)). Use `Stage: archive`, `Status: done`, and put the archive link, commit hash or why it is pending, new backlog IDs, and leftover unrelated changes in `Result`; put the full-suite gate result in `Checks`, the review verdict (or `—`) in `Review`, `Gate: none`, and `Next:` pointing to the focus recommendation below. Keep the fixed field order and labels; localize the values.
 
 Then load/read **mb-focus**, execute it, and continue — it reads the now-reset memory and prints the current focus plus a recommendation. Do not duplicate that logic here; `mb-focus` is also invokable standalone, so it stays in one place.
 
-**The completion block is not the whole answer.** The final user-facing output is the completion block followed by the **task list followed by ONE recommendation** from `mb-focus`. Printing only the completion block, linking to the backlog, or loading `mb-focus` without printing its list is **not a completed handoff**. An unfinished or blocked item in a project queue does not suppress the rest of the list.
+**The completion block is not the whole answer.** The final user-facing output is the completion block followed by the **task list followed by ONE recommendation** from `mb-focus`. Printing only the completion block, linking to the backlog, or loading `mb-focus` without printing its list is **not** a completed handoff. An unfinished or blocked item in a project queue does not suppress the rest of the list.
 
 ---
 

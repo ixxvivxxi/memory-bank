@@ -9,6 +9,8 @@ Use the user's language for questions and replies unless they request another. K
 
 Read `memory-bank/workflow.md` and applicable `AGENTS.md`. Use the installed runner and `PROJECT` as defined in [mb-go](../mb-go/SKILL.md). Run `mb-run.py status "$PROJECT" --json`. Require a single active run and an actual undecided gate. Check its ID, kind, question and `openedAt` against what the user is answering. If there's no gate, a decision is already recorded, or the target changed, make no write; show the current state via [mb-status](../mb-status/SKILL.md). If the target or intended choice is unclear, ask one focused question.
 
+**Output:** end with the canonical result block: use the [mb-status](../mb-status/SKILL.md) form when refusing or stopping, and the [mb-resume](../mb-resume/SKILL.md) form after a recorded decision continues the run. Keep the same field order and labels.
+
 Use these choices only for their intended gates:
 
 | Open gate | Explicit user choices |

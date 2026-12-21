@@ -124,6 +124,7 @@ Examples from existing projects:
 - **Changelog:** `CHANGELOG.md`, `docs/ai/changelog.md`, or `src/data/releases.ts` plus a version update.
 - **Figma:** code-first with delayed publishing, on hold, or not used.
 - **Database schema:** migration and probe, shared database approval, or numbered migrations and a probe.
+- **Command output:** the adapter's `§ Command output` pins the result-block labels so `mb-status`, `mb-go`, `mb-gate`, `mb-resume`, `mb-archive` and standalone stages report the same structure across projects.
 
 ## Background
 

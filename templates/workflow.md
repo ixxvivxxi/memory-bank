@@ -14,6 +14,30 @@ Use `mb-go <ID or description>` to start a routed run, `mb-status` to inspect it
 - Update warning: `mb-status`, `mb-go`, and `mb-resume` make a best-effort, read-only `check-updates.py` lookup and mention a newer stable release with the installer update route; no network result or lookup failure blocks work, and nothing is updated implicitly.
 - Keep command names, flags, IDs, and machine statuses (`VAN complete`, `PLAN complete`, etc.) unchanged. Chat replies, clarifications, gate questions, and summaries follow the user's language unless they ask otherwise. Use this project's existing conventions for artifact language: `<specify if needed>`.
 
+## Command output
+
+End every command response that reports a run, stage, gate, archive, or failure (including standalone stage commands) with the same compact result block. Keep the field order and labels fixed across projects; use the exact labels below in chat, or the project's pinned translation when this adapter specifies one. Use `—` for a field that does not apply. A standalone stage command uses the same fields (with its stage name and `Mode: —` when no route is active). Do not replace the block with a different heading or prose summary. Pure list views (`mb-van` without arguments, `mb-focus`, `mb-remaining`) keep their list format.
+
+```text
+**Memory Bank — [ID] · [short title]**
+Stage: `[stage]` · Status: `[status]` · Mode: `[mode]` · Level: [N]
+Result: [what happened or the current state]
+Checks: [last check command and exit/outcome, or —]
+Review: [verdict and reviewer, or —]
+Gate: [open question, or none]
+Next: [exact next action or command]
+```
+
+For no active run, keep it short:
+
+```text
+**Memory Bank — no active run**
+Result: [state]
+Next: [suggestion]
+```
+
+If a newer Memory Bank release is available, append one line after the block: `Update: installed [X], latest [Y] — [update route].` A gate's concrete command examples belong in `Next`. A finished or archived run puts the archive link, commit hash, and new backlog IDs in `Result`; `mb-archive` still prints the `mb-focus` list after the block.
+
 ## Memory files
 
 <!-- Replace the examples with the files this project actually uses. -->
