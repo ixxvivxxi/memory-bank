@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.6.0] — 2026-12-21
+
+- Add a canonical result block for Memory Bank command responses: task ID/title, stage, status, mode, level, result, checks, review, gate, and next action, with project adapters allowed to pin exact labels.
+- Keep pure list views (`mb-van` without arguments, `mb-focus`, `mb-remaining`) in list format and preserve the `mb-focus` list after an archive block.
+
 ## [0.5.0] — 2026-12-18
 
 - Support split backlog storage: optional `memory-bank/backlog/` files with `memory-bank/backlog.md` as a small index and `closed.md` as closed history; the checker and skills now handle both layouts and read only relevant open files.
