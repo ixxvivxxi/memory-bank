@@ -20,10 +20,10 @@ If it shows a real task (not the `*(none)*` placeholder) — that task **is** th
 ```
 IN FOCUS: `[task-id]` — Level [N], status: [Status]
 
-Next step: [skill from the status mapping below]
+Next: `/mb-resume` — continue the active run.
 ```
 
-Map status → next skill the same way each skill's own "State Next Step" does: `VAN complete` → `mb-plan` (or `mb-feature` per routing), `PLAN complete` → `mb-build`, or `mb-creative` if creative phases were flagged, `BUILD complete` → `mb-reflect`, `REFLECT complete` → `mb-archive`.
+If no runner run exists for that task, show the full mapped standalone command instead: `VAN complete` → `/mb-plan` (or `/mb-feature` per routing), `PLAN complete` → `/mb-build`, or `/mb-creative` if creative phases were flagged, `BUILD complete` → `/mb-reflect`, `REFLECT complete` → `/mb-archive`.
 
 ## Step 2: Project queues (if no active task)
 
@@ -61,7 +61,7 @@ Only conclude an item is genuinely open when neither signal fires.
   Next in queue: `[ID]` — [one-line description; if the backlog line is terse, read the
   linked roadmap document for the fuller description before writing this]
 
-  To start, ask to apply `mb-van` to `[ID]`
+  Next: `/mb-go [ID]` — start this item.
   ```
 - **Multiple sections have open items** — show each (name + progress + next ID), then recommend ONE using Step 3's rubric with the **full recommendation block**, not a one-line pick.
 - **Every named section is done, or none exist** — fall through to Step 3.
@@ -142,7 +142,7 @@ On Hold: [separate summary with a link; not available for automatic pickup]
 Recommendation: TD-XXX — <title>
 [the block above]
 
-To start, ask to apply `mb-van` to TD-XXX, choose another from the list, or start something new.
+Next: `/mb-go TD-XXX` — start the recommended item, or choose another from the list.
 ```
 
 When the list was scaled down for size, say so and point to the adapter's backlog index or open files for the rest.
@@ -155,7 +155,7 @@ When the list was scaled down for size, say so and point to the adapter's backlo
 > **Expected result:** Either the portraits load and display, or we record that the old issue no longer reproduces and no fix is needed.
 > **Why now:** Visitors might notice this defect, while another section is still waiting for the client’s copy and phone number.
 > **Limits / unknowns:** This is local diagnosis, not authorization to change production; the cause is still unknown.
-> **Next step:** Ask to apply `mb-van` to TD-082 — check whether the doctor portraits load locally.
+> **Next:** `/mb-go TD-082` — check whether the doctor portraits load locally.
 
 The example illustrates the amount of context, not a preferred ID: choose the recommendation from the
 current queue and evidence each time.
@@ -178,7 +178,7 @@ Rules for these short lines:
 
 A recommendation is not authorization for schema changes, deployments, paid services or paused work. Preserve approval gates. Never start the suggested task automatically.
 
-If the backlog is entirely empty: "The backlog is empty. Ask to apply `mb-van` to start something new." If ordinary categories are empty but held work exists, say so and mention the held work separately — only say "backlog is clear" when there is no open **or** held work.
+If the backlog is entirely empty: "The backlog is empty. Next: `/mb-go <description>` to start something new." If ordinary categories are empty but held work exists, say so and mention the held work separately — only say "backlog is clear" when there is no open **or** held work.
 
 ## ARCHIVE handoff
 

@@ -15,7 +15,7 @@ You are entering PLAN mode. Create a detailed implementation plan based on the a
 
 Read the task file and current-context file named by the adapter, plus any reference document whose subject the task touches.
 
-If no active task is found, tell the user to run `mb-van` first.
+If no active task is found, tell the user to run `/mb-go <description>` or `/mb-van <description>` first.
 
 ## Step 2: Explore Codebase
 
@@ -182,10 +182,10 @@ English chat example; localize it into the user's language unless asked otherwis
 
 > **PLAN complete.**
 >
-> - If creative phases identified → run `mb-creative`.
-> - Otherwise → run `mb-build`.
+> - If creative phases identified → run `/mb-creative`.
+> - Otherwise → run `/mb-build`.
 
-**Inside a routed `mb-go`/`mb-resume` run**, this is not a stopping point: let the runner record PLAN as done and continue to the next stage itself (or to `gate1` when the route has one). Do not ask the user to run `mb-creative`/`mb-build` or to confirm transition. The message above is for a standalone invocation only.
+**Inside a routed `mb-go`/`mb-resume` run**, this is not a stopping point: let the runner record PLAN as done and continue to the next stage itself (or to `gate1` when the route has one). Do not ask the user to run `/mb-creative`/`/mb-build` or to confirm transition. The message above is for a standalone invocation only.
 
 ---
 

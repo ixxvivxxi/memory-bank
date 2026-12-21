@@ -189,7 +189,7 @@ Only skip the commit when the task's work is **already fully committed** before 
 
 ## Step 7: Confirm Completion + Hand Off to `mb-focus`
 
-After the commit (or a confirmed skip), print the canonical result block (project adapter's § Command output, or the default from [mb-resume](../mb-resume/SKILL.md) § Report the stop or outcome/ [mb-status](../mb-status/SKILL.md)). Use `Stage: archive`, `Status: done`, and put the archive link, commit hash or why it is pending, new backlog IDs, and leftover unrelated changes in `Result`; put the full-suite gate result in `Checks`, the review verdict (or `—`) in `Review`, `Gate: none`, and `Next:` pointing to the focus recommendation below. Keep the fixed field order and labels; localize the values.
+After the commit (or a confirmed skip), print the canonical result block (project adapter's § Command output, or the default from [mb-resume](../mb-resume/SKILL.md) § Report the stop or outcome/ [mb-status](../mb-status/SKILL.md)). Use `Stage: archive`, `Status: done`, and put the archive link, commit hash or why it is pending, new backlog IDs, and leftover unrelated changes in `Result`; put the full-suite gate result in `Checks`, the review verdict (or `—`) in `Review`, `Gate: none`, and `Next: \`/mb-focus\``. Keep the fixed field order and labels; localize the values. After the `mb-focus` list, end its recommendation with the exact `/mb-go <actual ID>` command to copy.
 
 Then load/read **mb-focus**, execute it, and continue — it reads the now-reset memory and prints the current focus plus a recommendation. Do not duplicate that logic here; `mb-focus` is also invokable standalone, so it stays in one place.
 

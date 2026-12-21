@@ -33,7 +33,7 @@ The runtime rules below apply everywhere in this workflow; every other `mb-*` sk
 - Design-tool calls require an actually exposed, authorized integration. None is assumed. Plugin-API snippets in any procedure are conditional examples, not executable through `bash` or `web_fetch`. Without access, use existing local specs or user exports, name stale/unverified facts, and report remote reads/writes unavailable; never invent node IDs or mark sync complete. Honor the adapter's design policy.
 - Check existing services before starting new ones; follow the adapter's start procedure rather than launching isolated pieces. Track managed background jobs and collect their results. Do not mutate live/shared DB records just to verify UI; inspect test isolation first.
 - **Backlog layout and reading.** Use the adapter's **§ Queues** to locate the backlog. Small projects keep everything in `memory-bank/backlog.md`; large projects may split open work into `memory-bank/backlog/*.md` with `memory-bank/backlog.md` as a short index and a separate closed-history file (`memory-bank/backlog/closed.md`). In split mode, search by ID or topic with `grep` across the declared files, then read only the matching entry or the needed open-work file; do not load every file or closed history for ordinary triage. `mb-remaining` reads all declared open-work files but never the closed history. IDs are unique across all backlog files; keep the same section and entry format in every file. `check-backlog.py` validates the single file or the whole split directory.
-- **Command output.** End every command response that reports a run, stage, gate, archive, or failure (including standalone stage commands) with the uniform result block defined in the project adapter's **§ Command output** (or the default in [mb-status](../mb-status/SKILL.md)/[mb-resume](../mb-resume/SKILL.md)): `Memory Bank — ID · title`; `Stage` / `Status` / `Mode` / `Level`; `Result`; `Checks`; `Review`; `Gate`; `Next`. Keep the field order and labels fixed in the user's language, use `—` for fields that do not apply, and append the `Update:` line after the block when a newer release exists. Standalone stages use the same block with their stage name and `Mode: —`. Pure list views (`mb-van` without arguments, `mb-focus`, `mb-remaining`) keep their list format; do not substitute a different completion paragraph.
+- **Command output.** End every command response that reports a run, stage, gate, archive, or failure (including standalone stage commands) with the uniform result block defined in the project adapter's **§ Command output** (or the default in [mb-status](../mb-status/SKILL.md)/[mb-resume](../mb-resume/SKILL.md)): `Memory Bank — ID · title`; `Stage` / `Status` / `Mode` / `Level`; `Result`; `Checks`; `Review`; `Gate`; `Next`. Keep the field order and labels fixed in the user's language, use `—` for fields that do not apply, and append the `Update:` line after the block when a newer release exists. `Next` must be the complete runnable command in the host's syntax with actual IDs/arguments in backticks (for example `/mb-resume`, `/mb-focus`, `/mb-go HOST-044`), not just a stage label or `<ID>` placeholder; gate commands likewise use full `/mb-gate ...` forms. Standalone stages use the same block with their stage name and `Mode: —`. Pure list views (`mb-van` without arguments, `mb-focus`, `mb-remaining`) keep their list format; do not substitute a different completion paragraph.
 - Preserve Memory Bank history, existing backlog IDs and unrelated WIP. A failed test, missing permission or required unperformed verification is reported as incomplete/skipped, not a fabricated success. The multi-agent `workflow` tool is not required by these procedures.
 
 ## Step 0.0: Name the Chat
@@ -57,14 +57,14 @@ Read the adapter-declared open backlog files (never closed history) and use this
 BACKLOG — What remains
 
 Tech Debt ([N] items):
-  TD-001  <plain-language title> — <what is wrong and why it matters>  → mb-van with TD-001
+  TD-001  <plain-language title> — <what is wrong and why it matters>  → `/mb-go TD-001`
   ...
 
 Feature Ideas ([N] items):
   FI-001  <plain-language title> — <what capability it adds>
   ...
 
-To start work: use `mb-van` with `TD-001`, or describe the task in your own words.
+Next: `/mb-go TD-001` — start that item; or `/mb-go <description>` — describe your own task.
 ```
 
 **An ID alone is not a description.** The user cannot triage `TD-170` without reading the entry — every line needs a plain-language clause saying what is wrong (or what the feature adds) in their terms, plus whether it needs a decision. If the list is long, trim the number of lines rather than trimming the context out of each one; a list of bare keys is not a useful answer even when it is complete.
@@ -237,11 +237,11 @@ After analysis, report the complexity and next steps. This is an English chat ex
 
 > **VAN complete.** Complexity: Level [N] — [Type].
 >
-> - **Level 1:** Proceed directly with `mb-build`.
-> - **Level 2:** Run `mb-plan`, then `mb-build`.
-> - **Level 3 — new user-visible feature or module rewrite:** `mb-feature` when the adapter enables it (it orchestrates assess → implement → tests → verify → docs in one command); otherwise `mb-plan` → `mb-creative` → `mb-build`.
-> - **Level 3 — technical refactor:** `mb-plan` → `mb-creative` → `mb-build`.
-> - **Level 4:** `mb-plan` → `mb-creative` → `mb-build` → `mb-reflect` → `mb-archive`.
+> - **Level 1:** Next: `/mb-build`.
+> - **Level 2:** Next: `/mb-plan`; after PLAN, `/mb-build`.
+> - **Level 3 — new user-visible feature or module rewrite:** Next: `/mb-feature` when the adapter enables it (it orchestrates assess → implement → tests → verify → docs in one command); otherwise `/mb-plan` → `/mb-creative` → `/mb-build`.
+> - **Level 3 — technical refactor:** Next: `/mb-plan` → `/mb-creative` → `/mb-build`.
+> - **Level 4:** Next: `/mb-plan` → `/mb-creative` → `/mb-build` → `/mb-reflect` → `/mb-archive`.
 
 **When to use `mb-feature`:** creating or significantly changing a user-visible screen; rewriting an existing module to comply with current conventions; any task that should end with updated documentation and a changelog/release entry. The adapter's **§ Policies** says whether this orchestrator is enabled and what its design source is.
 

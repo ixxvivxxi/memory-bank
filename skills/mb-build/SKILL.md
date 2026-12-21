@@ -214,9 +214,9 @@ Use the structure and meaning below. This is an English chat example; localize i
 
 > **BUILD complete.**
 >
-> Next: `mb-reflect` — review the implementation and capture lessons learned.
+> Next: `/mb-reflect` — review the implementation and capture lessons learned.
 
-**Inside a routed `mb-go`/`mb-resume` run**, do not stop after the block or wait for the user to run `mb-reflect`: record the stage through the runner and continue with the next route stage (checks/review/reflect as the runner dictates) until a runner gate, real question, or blocker stops the run. The standalone blocking rule must not turn an internal stage into a manual checkpoint.
+**Inside a routed `mb-go`/`mb-resume` run**, do not stop after the block or wait for the user to run `/mb-reflect`: record the stage through the runner and continue with the next route stage (checks/review/reflect as the runner dictates) until a runner gate, real question, or blocker stops the run. The standalone blocking rule must not turn an internal stage into a manual checkpoint.
 
 ---
 

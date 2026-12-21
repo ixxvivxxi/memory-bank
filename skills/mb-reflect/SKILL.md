@@ -104,9 +104,9 @@ English chat example; adapt to the user's language:
 
 > **REFLECT complete.** Reflection saved to `memory-bank/reflection/reflection-[task_id].md`.
 >
-> Run `mb-archive` to finalize task documentation.
+> Run `/mb-archive` to finalize task documentation.
 
-**Inside a routed `mb-go`/`mb-resume` run**, do not stop to ask for `mb-archive`: record REFLECT through the runner and continue to the next route step (including automatic archive where eligible) until a runner gate, real question, or blocker stops the run. The next-step message applies only to a standalone invocation.
+**Inside a routed `mb-go`/`mb-resume` run**, do not stop to ask for `/mb-archive`: record REFLECT through the runner and continue to the next route step (including automatic archive where eligible) until a runner gate, real question, or blocker stops the run. The next-step message applies only to a standalone invocation.
 
 ---
 

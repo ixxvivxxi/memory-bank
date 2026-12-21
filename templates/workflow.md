@@ -25,7 +25,7 @@ Result: [what happened or the current state]
 Checks: [last check command and exit/outcome, or —]
 Review: [verdict and reviewer, or —]
 Gate: [open question, or none]
-Next: [exact next action or command]
+Next: `/mb-go HOST-044` — [optional short explanation]
 ```
 
 For no active run, keep it short:
@@ -33,10 +33,12 @@ For no active run, keep it short:
 ```text
 **Memory Bank — no active run**
 Result: [state]
-Next: [suggestion]
+Next: `/mb-focus` — [optional short explanation]
 ```
 
-If a newer Memory Bank release is available, append one line after the block: `Update: installed [X], latest [Y] — [update route].` A gate's concrete command examples belong in `Next`. A finished or archived run puts the archive link, commit hash, and new backlog IDs in `Result`; `mb-archive` still prints the `mb-focus` list after the block.
+`Next` must be the complete runnable command in the host's invocation syntax with actual IDs and arguments, wrapped in backticks: not just a stage name, label or `<ID>` placeholder. Use `/mb-go HOST-044` (not `mb-go` or `mb-go <ID>`), `/mb-resume`, `/mb-focus`, `/mb-archive`, and the host's `$mb-*` form for Codex. For an open gate, give each applicable full command with its effect in `Next`, e.g. `/mb-gate approve`, `/mb-gate reject <comments>`, `/mb-gate stop`, or `/mb-gate continue <answer>`; a placeholder is allowed only for input that only the user can supply. With no active run, prefer `/mb-focus` for a recommendation or `/mb-go <actual ID>` when a specific item is already chosen.
+
+If a newer Memory Bank release is available, append one line after the block: `Update: installed [X], latest [Y] — [update route].` A finished or archived run puts the archive link, commit hash, and new backlog IDs in `Result`; `mb-archive` still prints the `mb-focus` list after the block, ending with the recommended `/mb-go <actual ID>` command.
 
 ## Memory files
 

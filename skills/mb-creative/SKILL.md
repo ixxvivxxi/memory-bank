@@ -15,9 +15,9 @@ Read the task file and confirm:
 - Planning is complete (`PLAN complete`)
 - Creative phases are identified
 
-If planning is not complete, tell the user to run `mb-plan` first.
+If planning is not complete, tell the user to run `/mb-plan` first.
 
-**Do not manufacture a creative document for format's sake.** If PLAN flagged no unresolved design decision, say so and route to `mb-build`. A Level 3 task with nothing genuinely undecided needs no creative pass; a Level 4 task normally has an architectural one.
+**Do not manufacture a creative document for format's sake.** If PLAN flagged no unresolved design decision, say so and route to `/mb-build`. A Level 3 task with nothing genuinely undecided needs no creative pass; a Level 4 task normally has an architectural one.
 
 ## Step 2: Identify Components
 
@@ -111,9 +111,9 @@ English chat example; localize it into the user's language unless asked otherwis
 
 > **CREATIVE complete.** Design decisions documented in `memory-bank/creative/creative-[name].md`.
 >
-> Run `mb-build` to implement.
+> Run `/mb-build` to implement.
 
-**Inside a routed `mb-go`/`mb-resume` run**, do not stop after this message or ask for `mb-build`. Record the stage through the runner and continue with the route loop until a runner gate or real blocker. The next-step message applies only to a standalone invocation.
+**Inside a routed `mb-go`/`mb-resume` run**, do not stop after this message or ask for `/mb-build`. Record the stage through the runner and continue with the route loop until a runner gate or real blocker. The next-step message applies only to a standalone invocation.
 
 ---
 
