@@ -86,6 +86,13 @@ Additional files that actually exist: `<e.g. progress.md, projectbrief.md, rules
 
 Confirm isolation from shared and production databases before checks. Do not run migrations or seeders against shared data to verify UI or documentation.
 
+## Visual evidence
+
+- Screenshot directory: `<gitignored path, e.g. .audit/screenshots/>`. Store evidence there; do not commit screenshots unless project policy says otherwise.
+- A task is **visual** when it changes what a user can see: a screen, component, layout, typography, image, visible state, or visible copy. Backend/API, documentation/configuration, and internal-refactor tasks with no visible change are **non-visual** and need no screenshots.
+- For a visual task, capture 1–3 key screenshots during BUILD/browser verification or from the visual e2e/test output, and show them in chat as Markdown images `![<caption>](<path>)` (relative to the project root). Include the changed state and a relevant narrow/mobile width where that matters. Do not dump every test screenshot.
+- If the browser or screenshot capture is unavailable, say that the visual check was skipped and why; never fabricate or imply a screenshot exists. Do not attach screenshots for non-visual tasks.
+
 ## Layout
 
 | Area | Path |

@@ -108,6 +108,8 @@ English chat example; adapt to the user's language:
 
 **Inside a routed `mb-go`/`mb-resume` run**, do not stop to ask for `/mb-archive`: record REFLECT through the runner and continue to the next route step (including automatic archive where eligible) until a runner gate, real question, or blocker stops the run. The next-step message applies only to a standalone invocation.
 
+**Visual evidence in chat.** For a visual task, include 1–3 key screenshots of the verified result in the user-facing response as Markdown images `![<caption>](<path>)` (adapter § Visual evidence), unless those same screenshots were already shown in this run. Do not attach screenshots for non-visual tasks. If visual capture is unavailable or was skipped, state that plainly.
+
 ---
 
 **Usage:** `mb-reflect`

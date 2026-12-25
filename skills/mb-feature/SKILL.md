@@ -134,7 +134,7 @@ Walk the golden path in a real browser and record what you saw:
 | Backend data is real (not 404, not 500) | |
 | Nearby features not broken (navigation, tabs, dialogs) | |
 
-Fix all issues before Step 7. Take a screenshot to confirm.
+Fix all issues before Step 7. For a visual change, take 1–3 key screenshots and show them in the chat as Markdown images `![<caption>](<path>)` using the adapter's § Visual evidence (changed state plus a narrow/mobile width when relevant). A UI-logic/test-only change with no visible difference needs no screenshot. Do not dump every test screenshot.
 
 If no browser is available, state explicitly in the user's language that browser verification was skipped. English example: **"Browser unavailable — UI verification skipped."**
 

@@ -147,7 +147,7 @@ What "walk the golden path" means:
    the result is visible on screen, not only in the API response.
 4. **Check the console and the network tab** for errors while doing it. A 500 or a red console line is a
    finding even when the screen looks right.
-5. **Take a screenshot** of the working state as evidence.
+5. **Take 1–3 key screenshots** of the working state and show them in the chat with Markdown images `![<caption>](<path>)` using the adapter's screenshot directory (§ Visual evidence). Capture the changed state (and a narrow/mobile width when relevant); do not dump every test screenshot. Only a visual change needs this: a frontend logic/test-only change with no visible difference needs no screenshots. If browser/screenshot capture is unavailable, report it as skipped, never as verified.
 
 If the browser tooling genuinely cannot reach the screen (navigation is broken in the automation, not in
 the app), say so **and say what you tried** — then fall back to the adapter's § Checks acceptance filter

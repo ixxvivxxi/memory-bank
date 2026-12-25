@@ -125,6 +125,7 @@ Examples from existing projects:
 - **Figma:** code-first with delayed publishing, on hold, or not used.
 - **Database schema:** migration and probe, shared database approval, or numbered migrations and a probe.
 - **Command output:** the adapter's `§ Command output` pins the result-block labels so `mb-status`, `mb-go`, `mb-gate`, `mb-resume`, `mb-archive` and standalone stages report the same structure across projects.
+- **Visual evidence:** a gitignored screenshot directory and the rule to show 1–3 key screenshots during visual BUILD/tests; non-visual tasks need no screenshots.
 
 ## Background
 

@@ -193,6 +193,8 @@ After the commit (or a confirmed skip), print the canonical result block (projec
 
 Then load/read **mb-focus**, execute it, and continue — it reads the now-reset memory and prints the current focus plus a recommendation. Do not duplicate that logic here; `mb-focus` is also invokable standalone, so it stays in one place.
 
+**Visual evidence.** For a visual task, include 1–3 key final screenshots in the chat response as Markdown images `![<caption>](<path>)` using the adapter's § Visual evidence; do not repeat every screenshot from BUILD and do not send screenshots for a non-visual task. If capture was unavailable, state that instead of implying one exists.
+
 **The completion block is not the whole answer.** The final user-facing output is the completion block followed by the **task list followed by ONE recommendation** from `mb-focus`. Printing only the completion block, linking to the backlog, or loading `mb-focus` without printing its list is **not** a completed handoff. An unfinished or blocked item in a project queue does not suppress the rest of the list.
 
 ---
