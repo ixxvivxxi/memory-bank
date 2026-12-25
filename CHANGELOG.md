@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.7.0] — 2026-12-25
+
+- Show 1–3 key screenshots in chat during visual tasks (BUILD, browser verification, visual tests and final/archive responses); non-visual tasks omit screenshots.
+- Add a gitignored screenshot directory and visual-evidence rules to the adapter template and project adapters; report skipped capture explicitly instead of fabricating it.
+
 ## [0.6.2] — 2026-12-21
 
 - Complete the `mb-focus` handoff after automatic archiving: print the full open-work list with a plain-language description for every ID and one self-contained recommendation; reject bare-ID mini-summaries.
